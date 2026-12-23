@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Privacy Policy — SurgiLedger</title>
+  <link rel="icon" href="assets/icon.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav-row" aria-label="Primary">
+      <a class="brand" href="/">
+        <img src="assets/icon.png" width="32" height="32" alt="SurgiLedger icon" />
+        <span>Surgi<span class="brand-accent">Ledger</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/docs">Docs</a>
+        <a href="/terms">Terms</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <article class="prose-card">
+        <span class="pill-kicker">Effective December 23, 2026</span>
+        <h1>Privacy Policy</h1>
+        <p>Package identifier: <code>app.vercel.janushsahni.surgiledger</code></p>
+
+        <h2>1. Offline-First &amp; Zero Data Collection</h2>
+        <p>SurgiLedger stores all patient records, surgical notes, photos, checklists, and audit logs strictly on your device. We do not operate servers that receive your clinical data, and we do not include ads, analytics SDKs, trackers, or in-app subscriptions.</p>
+
+        <h2>2. Encryption &amp; Device Security</h2>
+        <ul>
+          <li>The local SQLite database is encrypted with <strong>SQLCipher</strong> using a random 256-bit key stored in the hardware-backed Android Keystore / iOS Keychain.</li>
+          <li>Android OS Auto Backup is disabled (<code>allowBackup=false</code>) so unencrypted copies are never uploaded to third-party cloud backups.</li>
+          <li>Optional <code>.slvault</code> backups use <strong>AES-256-GCM</strong> with <strong>PBKDF2-SHA256</strong> (100,000 iterations) protected by a passphrase only you know.</li>
+        </ul>
+
+        <h2>3. Permissions Used</h2>
+        <ul>
+          <li><strong>Camera &amp; Photos:</strong> Capture or attach clinical photos and X-rays directly to a case log on your device.</li>
+          <li><strong>Microphone:</strong> Optional audio recording with clinical videos.</li>
+          <li><strong>Biometrics:</strong> Optional fingerprint/face lock to reopen the app.</li>
+          <li><strong>Notifications:</strong> Local, privacy-safe 9:00 AM follow-up alerts that omit patient names and diagnoses from the lock screen.</li>
+        </ul>
+
+        <h2>4. Optional User-Initiated Features</h2>
+        <ul>
+          <li><strong>Call / WhatsApp / SMS:</strong> Opens your device's dialer or messaging app only when you tap a button. Reminder text omits diagnoses and procedure names.</li>
+          <li><strong>Optional BYO-Key AI OCR:</strong> Disabled unless you enter your own API key (OpenAI, Anthropic, or Google Gemini). Requests go directly from your device to the provider you select under their privacy terms.</li>
+        </ul>
+
+        <h2>5. Data Retention &amp; Deletion</h2>
+        <p>Because all records live locally on your phone, deleting a patient inside the app or uninstalling SurgiLedger permanently deletes that data from the device. Exported backup files remain under your sole control.</p>
+
+        <h2>6. Website Privacy</h2>
+        <p>This launch website uses zero tracking cookies and zero advertising scripts. APK downloads are served via GitHub Releases.</p>
+
+        <h2>7. Contact</h2>
+        <p>For privacy inquiries, visit <a href="https://janushsahni.vercel.app" style="color:var(--accent)">janushsahni.vercel.app</a> or open an issue at <a href="https://github.com/Janushsahni/surgiledger-web/issues" style="color:var(--accent)">github.com/Janushsahni/surgiledger-web</a>.</p>
+
+        <p style="margin-top:1.5rem"><a class="btn btn-secondary" href="/">← Back to Launch Page</a></p>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
