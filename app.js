@@ -1,4 +1,11 @@
 (() => {
+  // Register offline Service Worker for installed Home Screen / PWA mode
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    });
+  }
+
   // Feature-detect native popover API; conditionally load polyfill only if missing
   if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
     import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js').catch(() => {});
