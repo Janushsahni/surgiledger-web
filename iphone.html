@@ -3,18 +3,30 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Use on iPhone — SurgiLedger</title>
+  <meta name="description" content="How to add SurgiLedger to your iPhone Home Screen and stay updated on our App Store release." />
+  <link rel="canonical" href="https://surgiledger.vercel.app/iphone" />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#090b0e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SurgiLedger" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SurgiLedger" />
+  <meta property="og:title" content="Use on iPhone — SurgiLedger" />
+  <meta property="og:description" content="How to add SurgiLedger to your iPhone Home Screen and stay updated on our App Store release." />
+  <meta property="og:url" content="https://surgiledger.vercel.app/iphone" />
+  <meta property="og:image" content="https://surgiledger.vercel.app/media/poster.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Use on iPhone — SurgiLedger" />
+  <meta name="twitter:description" content="How to add SurgiLedger to your iPhone Home Screen and stay updated on our App Store release." />
+  <meta name="twitter:image" content="https://surgiledger.vercel.app/media/poster.jpg" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/assets/icon.png" />
-  <title>Documentation & Video Guide — SurgiLedger</title>
-  <meta name="description" content="User guide, walkthrough video, backup workflow, and FAQ for SurgiLedger." />
-  <meta name="theme-color" content="#090b0e" />
-  
   <link rel="icon" href="/assets/icon.png" type="image/png" />
   <link rel="stylesheet" href="/styles.css" />
   <script src="/app.js" defer></script>
+  
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -24,7 +36,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="/">
-        <img src="/assets/icon.png" width="30" height="30" alt="SurgiLedger icon" />
+        <img src="/assets/icon.png" width="30" height="30" alt="SurgiLedger logo" />
         <span>Surgi<span class="brand-accent">Ledger</span></span>
       </a>
 
@@ -37,16 +49,14 @@
           <li><a href="/">Home</a></li>
           <li><a href="/features">Features</a></li>
           <li><a href="/security">Security</a></li>
-          <li><a href="/docs">Docs</a></li>
           <li><a href="/iphone" aria-current="page">iPhone</a></li>
-          <li><a href="/download">Download</a></li>
+          <li><a href="/docs">Guide</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme">☀</button>
-        <a class="btn btn-primary btn-sm" href="/download">Get APK</a>
+        <a class="btn btn-primary btn-sm" href="/download">Get App</a>
       </div>
     </div>
   </header>
@@ -54,67 +64,33 @@
   <main id="main">
     <div class="container">
       <section class="page-hero">
-        <span class="pill-kicker pill-emerald">iPhone &amp; iPad Guide</span>
-        <h1>How to use SurgiLedger on <span class="brand-accent">iPhone.</span></h1>
-        <p class="lead">Apple handles iOS installs differently from Android APKs. Here are all three real options — from free today to official App Store distribution.</p>
+        <span class="pill-kicker pill-emerald">iPhone &amp; iPad</span>
+        <h1>SurgiLedger on <span class="brand-accent">iPhone.</span></h1>
+        <p class="lead">Add SurgiLedger to your Home Screen in seconds today, or register your interest for our upcoming App Store release.</p>
       </section>
 
-      <div class="grid-3">
-        <div class="card card-lift">
-          <span class="pill-kicker pill-emerald">Option 1 • Free Today ($0)</span>
-          <h3 style="margin-top:0.75rem">Add to Home Screen (Safari)</h3>
-          <p>Install this site as a full-screen app icon on your iPhone right now — no expiry, no Apple fee, instant docs, walkthrough video, and reference access.</p>
+      <div class="card" style="margin-bottom:1.3rem">
+        <h2>Add to Home Screen in 3 Simple Steps</h2>
+        <div style="display:grid;gap:0.95rem;margin-top:1rem">
+          <div class="step-card"><div class="badge-num">1</div><div><strong>Open in Safari</strong><p>Visit <strong>surgiledger.vercel.app</strong> using Safari on your iPhone or iPad.</p></div></div>
+          <div class="step-card"><div class="badge-num">2</div><div><strong>Tap the Share Button</strong><p>Look for the square icon with an upward arrow at the bottom of Safari.</p></div></div>
+          <div class="step-card"><div class="badge-num">3</div><div><strong>Choose "Add to Home Screen"</strong><p>Tap <strong>Add</strong>. SurgiLedger will appear on your screen like a regular app with full-screen viewing.</p></div></div>
         </div>
-        <div class="card card-lift">
-          <span class="pill-kicker">Option 2 • Official for Doctors</span>
-          <h3 style="margin-top:0.75rem">TestFlight / App Store (.ipa)</h3>
-          <p>Full native SurgiLedger with SQLCipher encryption, Face ID lock, and Camera. Requires a $99/yr Apple Developer account + Expo EAS cloud build.</p>
-        </div>
-        <div class="card card-lift">
-          <span class="pill-kicker">Option 3 • Personal Testing</span>
-          <h3 style="margin-top:0.75rem">AltStore / Sideloadly ($0)</h3>
-          <p>Install an unsigned test build using a personal Apple ID. Works for developer testing only — Apple expires free installs every 7 days.</p>
-        </div>
+        <p style="margin-top:1rem;font-size:0.88rem;color:var(--muted)"><em>Please note:</em> The Home Screen shortcut gives instant access to our walkthrough, guides, and clinical overview. The full offline patient database app is currently available for Android, with the native iPhone App Store version planned next.</p>
       </div>
 
-      <section>
-        <div class="card" style="margin-bottom:1.2rem">
-          <h2>Option 1: Add SurgiLedger to Your iPhone Home Screen (30 sec)</h2>
-          <div style="display:grid;gap:0.9rem;margin-top:1rem">
-            <div class="step-card"><div class="badge-num">1</div><div><strong>Open Safari on iPhone</strong><p>Visit <code>https://surgiledger.vercel.app</code> in Safari (not Chrome/in-app browser).</p></div></div>
-            <div class="step-card"><div class="badge-num">2</div><div><strong>Tap the Share icon</strong><p>It's the square with an upward arrow at the bottom toolbar of Safari.</p></div></div>
-            <div class="step-card"><div class="badge-num">3</div><div><strong>Tap "Add to Home Screen"</strong><p>Confirm the name <strong>SurgiLedger</strong> and tap <strong>Add</strong>. It launches full-screen with our icon.</p></div></div>
-          </div>
-          <p style="margin-top:1rem;font-size:0.86rem"><em>Note:</em> This Home Screen shortcut gives instant access to the guide, walkthrough video, and downloads. It does not replace the native encrypted SQLCipher patient database app.</p>
-        </div>
-
+      <div class="grid-2">
         <div class="card">
-          <h2>Option 2: Build the Native iPhone App (.ipa) via Expo EAS</h2>
-          <p style="margin-bottom:0.8rem">SurgiLedger's React Native / Expo codebase already passes iOS Hermes compilation and includes Face ID, Camera, Photo Library, and <code>eas.json</code> release profiles. When you enroll in the Apple Developer Program ($99/yr), run:</p>
-          <pre class="cmd">npm install -g eas-cli
-eas login
-eas build --platform ios --profile production
-eas submit --platform ios --profile production</pre>
-          <ul class="check-list">
-            <li>No Mac required — Expo builds &amp; signs in their macOS cloud</li>
-            <li>Distribute privately via TestFlight or publicly on the App Store</li>
-            <li><code>ITSAppUsesNonExemptEncryption: true</code> already configured for SQLCipher</li>
-          </ul>
+          <h3>Want Early iPhone Access?</h3>
+          <p>Let us know if you would like to join our first group of iPhone doctors when testing opens.</p>
+          <div style="margin-top:1.1rem"><a class="btn btn-primary" href="/contact">Request Early Access</a></div>
         </div>
-      </section>
-
-      <section>
-        <div class="cta-band">
-          <div>
-            <h2>Using Android too?</h2>
-            <p>Download the full encrypted native Android app (v1.3.2) free right now.</p>
-          </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="/download">Download Android APK</a>
-            <a class="btn btn-secondary" href="/contact">Request iOS TestFlight</a>
-          </div>
+        <div class="card">
+          <h3>Also Have an Android Phone?</h3>
+          <p>Install the complete offline SurgiLedger app on Android today — free with every tool unlocked.</p>
+          <div style="margin-top:1.1rem"><a class="btn btn-secondary" href="/download">Download for Android</a></div>
         </div>
-      </section>
+      </div>
     </div>
   </main>
 
@@ -123,24 +99,23 @@ eas submit --platform ios --profile production</pre>
       <div class="foot-grid">
         <div>
           <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt="" /><span>Surgi<span class="brand-accent">Ledger</span></span></a>
-          <p style="margin:0.75rem 0 0;max-width:34ch">Private, SQLCipher-encrypted offline orthopaedic case logbook. Zero cloud lock-in, zero ads, zero subscriptions.</p>
+          <p style="margin:0.75rem 0 0;max-width:34ch">Private, offline surgical case logbook built for orthopaedic surgeons. No ads, no cloud lock-in, no monthly fees.</p>
         </div>
         <div>
           <h3>Product</h3>
           <ul>
             <li><a href="/features">Features</a></li>
-            <li><a href="/security">Security &amp; Encryption</a></li>
-            <li><a href="/download">Download APK</a></li>
-            <li><a href="/iphone" aria-current="page">iPhone Guide</a></li>
-            <li><a href="/docs">User Guide</a></li>
+            <li><a href="/security">Privacy &amp; Security</a></li>
+            <li><a href="/download">Download for Android</a></li>
+            <li><a href="/iphone">Use on iPhone</a></li>
           </ul>
         </div>
         <div>
-          <h3>Support</h3>
+          <h3>Resources</h3>
           <ul>
-            <li><a href="/contact">Contact Me</a></li>
-            <li><a href="https://github.com/Janushsahni/surgiledger-web/releases">GitHub Releases</a></li>
-            <li><a href="https://github.com/Janushsahni/surgiledger-web/issues">Report an Issue</a></li>
+            <li><a href="/docs">User Guide &amp; Video</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/llms.txt">AI Summary (llms.txt)</a></li>
           </ul>
         </div>
         <div>
@@ -152,8 +127,8 @@ eas submit --platform ios --profile production</pre>
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© 2026 SurgiLedger · Built for clinicians.</span>
-        <span>v1.3.2 · <code>app.vercel.janushsahni.surgiledger</code></span>
+        <span>© 2026 SurgiLedger. All rights reserved.</span>
+        <span>Built for clinicians worldwide.</span>
       </div>
     </div>
   </footer>
@@ -173,7 +148,7 @@ eas submit --platform ios --profile production</pre>
     </a>
     <a href="/download" class="dock-cta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>APK</span>
+      <span>Get App</span>
     </a>
   </nav>
 </body>

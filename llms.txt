@@ -1,0 +1,22 @@
+# SurgiLedger
+
+> Private, offline surgical case logbook built for orthopaedic surgeons and clinics. Zero cloud lock-in, zero ads, zero subscriptions.
+
+SurgiLedger helps clinicians organize patient cases, surgical notes, clinical photos, follow-up reminders, AO/OTA fracture references, outcome scores, and audit exports directly on their phone with strong on-device encryption.
+
+## Key Pages
+- [Home](https://surgiledger.vercel.app/): Product overview, interactive app preview, and walkthrough video.
+- [Features](https://surgiledger.vercel.app/features): Detailed tour of patient records, reminders, WhatsApp/SMS/Call follow-ups, fracture tools, and audit dashboards.
+- [Security](https://surgiledger.vercel.app/security): How patient data stays private, encrypted on the device, and backed up safely.
+- [Download](https://surgiledger.vercel.app/download): Direct Android download and installation instructions.
+- [iPhone Guide](https://surgiledger.vercel.app/iphone): How to access SurgiLedger on iPhone and iPad.
+- [Documentation](https://surgiledger.vercel.app/docs): Guided walkthrough video, setup guide, and frequently asked questions.
+- [Contact](https://surgiledger.vercel.app/contact): Support, feedback, and hospital rollout inquiries.
+- [Privacy Policy](https://surgiledger.vercel.app/privacy): Offline-first privacy commitment and data handling.
+- [Terms & Disclaimer](https://surgiledger.vercel.app/terms): Terms of use and clinical documentation disclaimer.
+
+## Highlights
+- Platform: Android (direct download); iPhone guide available.
+- Privacy: Offline-first; patient records never leave the clinician's device unless exported by the clinician.
+- Pricing: Completely unlocked with no subscriptions or hidden fees.
+- Disclaimer: Personal clinical logbook and reference tool — not a medical diagnostic device.

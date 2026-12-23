@@ -3,18 +3,42 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>SurgiLedger — Private Offline Surgical Case Logbook</title>
+  <meta name="description" content="A fast, private offline surgical case logbook built for orthopaedic surgeons. No ads, no cloud lock-in, no subscriptions." />
+  <link rel="canonical" href="https://surgiledger.vercel.app/" />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#090b0e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SurgiLedger" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SurgiLedger" />
+  <meta property="og:title" content="SurgiLedger — Private Offline Surgical Case Logbook" />
+  <meta property="og:description" content="A fast, private offline surgical case logbook built for orthopaedic surgeons. No ads, no cloud lock-in, no subscriptions." />
+  <meta property="og:url" content="https://surgiledger.vercel.app/" />
+  <meta property="og:image" content="https://surgiledger.vercel.app/media/poster.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SurgiLedger — Private Offline Surgical Case Logbook" />
+  <meta name="twitter:description" content="A fast, private offline surgical case logbook built for orthopaedic surgeons. No ads, no cloud lock-in, no subscriptions." />
+  <meta name="twitter:image" content="https://surgiledger.vercel.app/media/poster.jpg" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/assets/icon.png" />
-  <title>SurgiLedger — Offline Orthopaedic Case Logbook</title>
-  <meta name="description" content="SQLCipher-encrypted offline surgical case logbook for orthopaedic surgeons. Download Android APK v1.3.2." />
-  <meta name="theme-color" content="#090b0e" />
-  <meta property="og:image" content="/media/poster.jpg" />
   <link rel="icon" href="/assets/icon.png" type="image/png" />
   <link rel="stylesheet" href="/styles.css" />
   <script src="/app.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SurgiLedger",
+    "applicationCategory": "MedicalApplication",
+    "operatingSystem": "Android",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://surgiledger.vercel.app",
+    "downloadUrl": "https://github.com/Janushsahni/surgiledger-web/releases/download/v1.3.2/SurgiLedger-v1.3.2.apk",
+    "description": "Private, offline orthopaedic surgical case logbook with on-device encryption, follow-up reminders, and clinical reference tools."
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -24,7 +48,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="/">
-        <img src="/assets/icon.png" width="30" height="30" alt="SurgiLedger icon" />
+        <img src="/assets/icon.png" width="30" height="30" alt="SurgiLedger logo" />
         <span>Surgi<span class="brand-accent">Ledger</span></span>
       </a>
 
@@ -37,119 +61,116 @@
           <li><a href="/" aria-current="page">Home</a></li>
           <li><a href="/features">Features</a></li>
           <li><a href="/security">Security</a></li>
-          <li><a href="/docs">Docs</a></li>
           <li><a href="/iphone">iPhone</a></li>
-          <li><a href="/download">Download</a></li>
+          <li><a href="/docs">Guide</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme">☀</button>
-        <a class="btn btn-primary btn-sm" href="/download">Get APK</a>
+        <a class="btn btn-primary btn-sm" href="/download">Get App</a>
       </div>
     </div>
   </header>
 
   <main id="main">
     <div class="container">
-      <section class="hero" aria-label="Hero">
+      <section class="hero" aria-label="Overview">
         <div>
-          <span class="pill-kicker">v1.3.2 • Obsidian Edition • Offline</span>
-          <h1>Surgical precision, <span class="brand-accent">private on your phone.</span></h1>
-          <p class="lead">A refined, SQLCipher-encrypted orthopaedic case logbook built for real OPD and OT speed. Zero cloud lock-in, zero ads, zero subscriptions.</p>
+          <span class="pill-kicker">Built for Orthopaedic Surgeons</span>
+          <h1>Your surgical logbook, <span class="brand-accent">private and instant.</span></h1>
+          <p class="lead">Track patients, procedures, X-rays, outcomes, and follow-up visits right on your phone. Works completely offline with no subscriptions and no clutter.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://github.com/Janushsahni/surgiledger-web/releases/download/v1.3.2/SurgiLedger-v1.3.2.apk">Download APK (39 MB)</a>
+            <a class="btn btn-primary" href="https://github.com/Janushsahni/surgiledger-web/releases/download/v1.3.2/SurgiLedger-v1.3.2.apk">Download for Android</a>
             <a class="btn btn-gold" href="/features">Explore Features</a>
-            <button id="motion-toggle" type="button" class="btn btn-secondary btn-sm">Pause 3D motion</button>
           </div>
         </div>
         <div class="stage" id="phone-stage">
           <div class="phone-rig phone-float" id="phone-rig">
             <div class="phone-shell">
-              <img id="phone-screen" src="/assets/home-dark.webp" width="540" height="1200" alt="SurgiLedger dark mode home screen" />
+              <img id="phone-screen" src="/assets/home-dark.webp" width="540" height="1200" alt="SurgiLedger surgical case overview" />
             </div>
           </div>
           <div class="stage-controls" role="group" aria-label="Preview app screens">
-            <button type="button" class="chip is-active" data-screen="/assets/home-dark.webp" data-alt="Dark mode home screen">Dark</button>
-            <button type="button" class="chip" data-screen="/assets/home-light.webp" data-alt="Light mode home screen">Light</button>
-            <button type="button" class="chip" data-screen="/assets/menu.webp" data-alt="Grouped clinical menu">Menu</button>
-            <button type="button" class="chip" data-screen="/assets/patient.webp" data-alt="Patient detail with Call, WhatsApp, and SMS">Patient</button>
-            <button type="button" class="chip" data-screen="/assets/tools.webp" data-alt="AO/OTA fracture classifier">Toolkit</button>
+            <button type="button" class="chip is-active" data-screen="/assets/home-dark.webp" data-alt="Case overview screen">Overview</button>
+            <button type="button" class="chip" data-screen="/assets/menu.webp" data-alt="Organized clinical menu">Menu</button>
+            <button type="button" class="chip" data-screen="/assets/patient.webp" data-alt="Patient profile with call and message buttons">Patients</button>
+            <button type="button" class="chip" data-screen="/assets/reminders.webp" data-alt="Follow-up reminders">Reminders</button>
+            <button type="button" class="chip" data-screen="/assets/tools.webp" data-alt="Fracture reference toolkit">Toolkit</button>
           </div>
-          <p class="swipe-hint">← Swipe phone or tap tabs to preview →</p>
+          <p class="swipe-hint">← Swipe to preview →</p>
         </div>
       </section>
 
-      <div class="stat-bar" aria-label="Highlights">
-        <div class="stat-tile"><strong>359 ms</strong><span>Cold start (Samsung ARM64)</span></div>
-        <div class="stat-tile"><strong>256-bit</strong><span>SQLCipher &amp; AES-GCM</span></div>
-        <div class="stat-tile"><strong>₹0 / mo</strong><span>No subscriptions, unlocked</span></div>
-        <div class="stat-tile"><strong>27+</strong><span>Offline clinical screens</span></div>
+      <div class="stat-bar" aria-label="Key benefits">
+        <div class="stat-tile"><strong>Offline</strong><span>Works without internet</span></div>
+        <div class="stat-tile"><strong>Private</strong><span>Locked on your phone</span></div>
+        <div class="stat-tile"><strong>Free</strong><span>No monthly subscriptions</span></div>
+        <div class="stat-tile"><strong>Complete</strong><span>OPD, OT &amp; follow-ups</span></div>
       </div>
 
       <section aria-labelledby="bento-head">
         <div class="section-head">
-          <span class="pill-kicker pill-emerald">Bento Overview</span>
-          <h2 id="bento-head">Crafted like a flagship instrument.</h2>
-          <p>Every tool surgeons reach for between OPD and OT — organized cleanly with zero clutter.</p>
+          <span class="pill-kicker pill-emerald">Designed for Clinics</span>
+          <h2 id="bento-head">Everything a surgeon needs, nothing in the way.</h2>
+          <p>Log a case in seconds between rounds, review X-rays at the bedside, and never miss a follow-up.</p>
         </div>
         <div class="bento">
           <article class="card card-lift span-7">
             <div class="badge-num">01</div>
-            <h3>Hardware-Backed Offline Vault</h3>
-            <p>All records stay inside an encrypted SQLCipher database with Android Auto Backup disabled. Export passphrase-locked <code>.slvault</code> archives anytime with PBKDF2-SHA256 (100,000 iterations).</p>
+            <h3>Private On-Device Records</h3>
+            <p>Every patient profile, surgical note, and clinical photo stays securely locked on your own phone — never uploaded to third-party servers. Save a password-protected backup whenever you like.</p>
           </article>
           <article class="card card-lift span-5">
             <div class="badge-num">02</div>
-            <h3>One-Tap Follow-Up</h3>
-            <p>14-day suture and 6-week X-ray reminders with direct Call, WhatsApp, and SMS text that omits diagnoses.</p>
+            <h3>One-Tap Patient Follow-Up</h3>
+            <p>Automatic suture removal and X-ray review reminders with direct Call, WhatsApp, and SMS buttons that protect patient privacy.</p>
           </article>
           <article class="card card-lift span-5">
             <div class="badge-num">03</div>
-            <h3>AO/OTA &amp; X-Ray Caliper</h3>
-            <p>Build fracture codes, measure 3-point angles on radiographs, and compare Pre-op vs Post-op with pinch zoom.</p>
+            <h3>Bedside Ortho Reference</h3>
+            <p>Built-in fracture classification helper, normal radiographic angles, angle measuring tool, and side-by-side X-ray comparison.</p>
           </article>
           <article class="card card-lift span-7">
             <div class="badge-num">04</div>
-            <h3>Audit Dashboards &amp; Research CSV</h3>
-            <p>Track complication rates by subspeciality, body part, anaesthesia, and month. Print doctor-letterhead PDFs or de-identified Excel &amp; CSV exports offline.</p>
+            <h3>Effortless Audits &amp; Reports</h3>
+            <p>See case volumes and complication summaries at a glance. Export clean patient summaries with your own letterhead, spreadsheets, or de-identified research sheets.</p>
           </article>
         </div>
       </section>
 
       <section aria-labelledby="vid-head">
         <div class="section-head">
-          <span class="pill-kicker">Walkthrough</span>
-          <h2 id="vid-head">See SurgiLedger in 25 seconds.</h2>
-          <p>Real app screens with smooth transitions and captions.</p>
+          <span class="pill-kicker">Product Tour</span>
+          <h2 id="vid-head">See how simple it is.</h2>
+          <p>A quick guided walkthrough of the real app.</p>
         </div>
         <div class="video-frame">
           <video controls loading="lazy" width="1280" height="720" poster="/media/poster.jpg" preload="metadata">
             <source src="/media/walkthrough.mp4" type="video/mp4" />
             <track src="/media/walkthrough.vtt" kind="captions" srclang="en" label="English" default />
-            Your browser does not support HTML5 video.
+            Your browser does not support video playback.
           </video>
         </div>
       </section>
 
       <section aria-labelledby="explore-head">
         <div class="section-head">
-          <span class="pill-kicker pill-emerald">Explore Pages</span>
-          <h2 id="explore-head">Dive deeper into every layer.</h2>
+          <span class="pill-kicker pill-emerald">Learn More</span>
+          <h2 id="explore-head">Explore SurgiLedger.</h2>
         </div>
         <div class="grid-3">
           <a class="card card-lift card-link" href="/features">
-            <div><span class="pill-kicker pill-emerald">Features</span><h3>All Clinical Modules</h3><p>Full screenshot tour covering OPD, OT, X-rays, scores, and themes.</p></div>
+            <div><span class="pill-kicker pill-emerald">Features</span><h3>Clinical Tools</h3><p>Tour every screen from patient records to follow-ups and audit reports.</p></div>
             <span class="card-arrow">Explore Features →</span>
           </a>
           <a class="card card-lift card-link" href="/security">
-            <div><span class="pill-kicker">Security</span><h3>Encryption Architecture</h3><p>SQLCipher keys, .slvault specs, permission audit, and threat model.</p></div>
-            <span class="card-arrow">Inspect Security →</span>
+            <div><span class="pill-kicker">Security</span><h3>Built for Privacy</h3><p>Understand how your patient data stays protected under your control.</p></div>
+            <span class="card-arrow">Learn About Privacy →</span>
           </a>
-          <a class="card card-lift card-link" href="/docs">
-            <div><span class="pill-kicker pill-emerald">Documentation</span><h3>Guides, Backups &amp; FAQ</h3><p>Install steps, checksum verification, backup routine, and iOS notes.</p></div>
-            <span class="card-arrow">Open Docs →</span>
+          <a class="card card-lift card-link" href="/iphone">
+            <div><span class="pill-kicker pill-emerald">iPhone</span><h3>Using on iPhone</h3><p>Quick steps to add SurgiLedger to your iPhone and upcoming App Store info.</p></div>
+            <span class="card-arrow">Open iPhone Guide →</span>
           </a>
         </div>
       </section>
@@ -157,12 +178,12 @@
       <section>
         <div class="cta-band">
           <div>
-            <h2>Ready to run your logbook offline?</h2>
-            <p>Download v1.3.2 free for Android 7.0+ or reach out for custom hospital rollouts.</p>
+            <h2>Bring calm to your surgical records.</h2>
+            <p>Start free on Android today or reach out for hospital team rollouts.</p>
           </div>
           <div class="cta-row">
-            <a class="btn btn-primary" href="/download">Download v1.3.2</a>
-            <a class="btn btn-secondary" href="/contact">Contact Me</a>
+            <a class="btn btn-primary" href="/download">Download Free</a>
+            <a class="btn btn-secondary" href="/contact">Contact Us</a>
           </div>
         </div>
       </section>
@@ -174,24 +195,23 @@
       <div class="foot-grid">
         <div>
           <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt="" /><span>Surgi<span class="brand-accent">Ledger</span></span></a>
-          <p style="margin:0.75rem 0 0;max-width:34ch">Private, SQLCipher-encrypted offline orthopaedic case logbook. Zero cloud lock-in, zero ads, zero subscriptions.</p>
+          <p style="margin:0.75rem 0 0;max-width:34ch">Private, offline surgical case logbook built for orthopaedic surgeons. No ads, no cloud lock-in, no monthly fees.</p>
         </div>
         <div>
           <h3>Product</h3>
           <ul>
             <li><a href="/features">Features</a></li>
-            <li><a href="/security">Security &amp; Encryption</a></li>
-            <li><a href="/download">Download APK</a></li>
-            <li><a href="/iphone">iPhone Guide</a></li>
-            <li><a href="/docs">User Guide</a></li>
+            <li><a href="/security">Privacy &amp; Security</a></li>
+            <li><a href="/download">Download for Android</a></li>
+            <li><a href="/iphone">Use on iPhone</a></li>
           </ul>
         </div>
         <div>
-          <h3>Support</h3>
+          <h3>Resources</h3>
           <ul>
-            <li><a href="/contact">Contact Me</a></li>
-            <li><a href="https://github.com/Janushsahni/surgiledger-web/releases">GitHub Releases</a></li>
-            <li><a href="https://github.com/Janushsahni/surgiledger-web/issues">Report an Issue</a></li>
+            <li><a href="/docs">User Guide &amp; Video</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/llms.txt">AI Summary (llms.txt)</a></li>
           </ul>
         </div>
         <div>
@@ -203,8 +223,8 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© 2026 SurgiLedger · Built for clinicians.</span>
-        <span>v1.3.2 · <code>app.vercel.janushsahni.surgiledger</code></span>
+        <span>© 2026 SurgiLedger. All rights reserved.</span>
+        <span>Built for clinicians worldwide.</span>
       </div>
     </div>
   </footer>
@@ -224,7 +244,7 @@
     </a>
     <a href="/download" class="dock-cta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>APK</span>
+      <span>Get App</span>
     </a>
   </nav>
 </body>

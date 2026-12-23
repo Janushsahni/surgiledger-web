@@ -3,18 +3,30 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Privacy Policy — SurgiLedger</title>
+  <meta name="description" content="Offline-first privacy policy explaining how SurgiLedger protects clinician and patient data." />
+  <link rel="canonical" href="https://surgiledger.vercel.app/privacy" />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#090b0e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SurgiLedger" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SurgiLedger" />
+  <meta property="og:title" content="Privacy Policy — SurgiLedger" />
+  <meta property="og:description" content="Offline-first privacy policy explaining how SurgiLedger protects clinician and patient data." />
+  <meta property="og:url" content="https://surgiledger.vercel.app/privacy" />
+  <meta property="og:image" content="https://surgiledger.vercel.app/media/poster.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy Policy — SurgiLedger" />
+  <meta name="twitter:description" content="Offline-first privacy policy explaining how SurgiLedger protects clinician and patient data." />
+  <meta name="twitter:image" content="https://surgiledger.vercel.app/media/poster.jpg" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/assets/icon.png" />
-  <title>Privacy Policy — SurgiLedger</title>
-  <meta name="description" content="Offline-first Privacy Policy for SurgiLedger." />
-  <meta name="theme-color" content="#090b0e" />
-  
   <link rel="icon" href="/assets/icon.png" type="image/png" />
   <link rel="stylesheet" href="/styles.css" />
   <script src="/app.js" defer></script>
+  
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -24,7 +36,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="/">
-        <img src="/assets/icon.png" width="30" height="30" alt="SurgiLedger icon" />
+        <img src="/assets/icon.png" width="30" height="30" alt="SurgiLedger logo" />
         <span>Surgi<span class="brand-accent">Ledger</span></span>
       </a>
 
@@ -37,16 +49,14 @@
           <li><a href="/">Home</a></li>
           <li><a href="/features">Features</a></li>
           <li><a href="/security">Security</a></li>
-          <li><a href="/docs">Docs</a></li>
           <li><a href="/iphone">iPhone</a></li>
-          <li><a href="/download">Download</a></li>
+          <li><a href="/docs">Guide</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme">☀</button>
-        <a class="btn btn-primary btn-sm" href="/download">Get APK</a>
+        <a class="btn btn-primary btn-sm" href="/download">Get App</a>
       </div>
     </div>
   </header>
@@ -54,31 +64,30 @@
   <main id="main">
     <div class="container">
       <article class="prose-card">
-        <span class="pill-kicker">Effective December 23, 2026</span>
+        <span class="pill-kicker">Updated December 2026</span>
         <h1>Privacy Policy</h1>
-        <p>Package identifier: <code>app.vercel.janushsahni.surgiledger</code></p>
-        <h2>1. Offline-First &amp; Zero Data Collection</h2>
-        <p>SurgiLedger stores all patient records, surgical notes, photos, checklists, and audit logs strictly on your device. We operate no servers that receive clinical data, and include no ads, trackers, analytics SDKs, or subscriptions.</p>
-        <h2>2. Encryption &amp; Device Security</h2>
+        <h2>1. Your Data Stays on Your Phone</h2>
+        <p>SurgiLedger is designed to work completely offline. Patient records, surgical notes, photos, checklists, and reports are stored privately on your own device. We do not collect, transmit, sell, or store clinical data on any server, and the app contains no ads, tracking tools, or subscriptions.</p>
+        <h2>2. On-Device Protection</h2>
         <ul>
-          <li>SQLite database encrypted with <strong>SQLCipher</strong> using a random 256-bit key in hardware-backed Android Keystore / iOS Keychain.</li>
-          <li>Android OS Auto Backup disabled (<code>allowBackup=false</code>).</li>
-          <li>Optional <code>.slvault</code> backups use <strong>AES-256-GCM</strong> with <strong>PBKDF2-SHA256</strong> (100,000 iterations).</li>
+          <li>All saved records are strongly encrypted directly on your phone.</li>
+          <li>Automatic cloud phone backups are turned off to prevent accidental copies.</li>
+          <li>Optional exported backups are protected with a password only you know.</li>
         </ul>
-        <h2>3. Permissions Used</h2>
+        <h2>3. App Permissions</h2>
         <ul>
-          <li><strong>Camera &amp; Photos:</strong> Capture or attach clinical images and X-rays locally.</li>
-          <li><strong>Microphone:</strong> Optional audio with clinical videos.</li>
-          <li><strong>Biometrics:</strong> Optional fingerprint/face lock.</li>
-          <li><strong>Notifications:</strong> Local, privacy-safe 9 AM alerts omitting patient names and diagnoses.</li>
+          <li><strong>Camera &amp; Photos:</strong> Capture or attach clinical photos and X-rays locally.</li>
+          <li><strong>Microphone:</strong> Optional audio when recording clinical videos.</li>
+          <li><strong>Fingerprint / Face:</strong> Optional lock to keep the app private.</li>
+          <li><strong>Notifications:</strong> Discreet follow-up alerts without patient names or diagnoses.</li>
         </ul>
-        <h2>4. Optional User-Initiated Features</h2>
+        <h2>4. Optional Features You Control</h2>
         <ul>
-          <li><strong>Call / WhatsApp / SMS:</strong> Opens your device app only when tapped; reminder text omits diagnoses and procedures.</li>
-          <li><strong>BYO-Key AI OCR:</strong> Disabled unless you enter your own API key (OpenAI, Anthropic, or Gemini).</li>
+          <li><strong>Call / WhatsApp / SMS:</strong> Opens your phone's app only when you tap a button; reminder text omits diagnoses and surgery names.</li>
+          <li><strong>Optional Document Scanning:</strong> Off unless you choose to connect your own third-party service key.</li>
         </ul>
-        <h2>5. Deletion &amp; Contact</h2>
-        <p>Deleting a patient or uninstalling the app permanently removes local data. Questions: <a href="/contact" style="color:var(--accent)">Contact page</a>.</p>
+        <h2>5. Deleting Your Data</h2>
+        <p>Deleting a patient inside SurgiLedger or uninstalling the app permanently removes that data from your device. For privacy questions, visit our <a href="/contact" style="color:var(--accent)">Contact page</a>.</p>
       </article>
     </div>
   </main>
@@ -88,24 +97,23 @@
       <div class="foot-grid">
         <div>
           <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt="" /><span>Surgi<span class="brand-accent">Ledger</span></span></a>
-          <p style="margin:0.75rem 0 0;max-width:34ch">Private, SQLCipher-encrypted offline orthopaedic case logbook. Zero cloud lock-in, zero ads, zero subscriptions.</p>
+          <p style="margin:0.75rem 0 0;max-width:34ch">Private, offline surgical case logbook built for orthopaedic surgeons. No ads, no cloud lock-in, no monthly fees.</p>
         </div>
         <div>
           <h3>Product</h3>
           <ul>
             <li><a href="/features">Features</a></li>
-            <li><a href="/security">Security &amp; Encryption</a></li>
-            <li><a href="/download">Download APK</a></li>
-            <li><a href="/iphone">iPhone Guide</a></li>
-            <li><a href="/docs">User Guide</a></li>
+            <li><a href="/security">Privacy &amp; Security</a></li>
+            <li><a href="/download">Download for Android</a></li>
+            <li><a href="/iphone">Use on iPhone</a></li>
           </ul>
         </div>
         <div>
-          <h3>Support</h3>
+          <h3>Resources</h3>
           <ul>
-            <li><a href="/contact">Contact Me</a></li>
-            <li><a href="https://github.com/Janushsahni/surgiledger-web/releases">GitHub Releases</a></li>
-            <li><a href="https://github.com/Janushsahni/surgiledger-web/issues">Report an Issue</a></li>
+            <li><a href="/docs">User Guide &amp; Video</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/llms.txt">AI Summary (llms.txt)</a></li>
           </ul>
         </div>
         <div>
@@ -117,8 +125,8 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© 2026 SurgiLedger · Built for clinicians.</span>
-        <span>v1.3.2 · <code>app.vercel.janushsahni.surgiledger</code></span>
+        <span>© 2026 SurgiLedger. All rights reserved.</span>
+        <span>Built for clinicians worldwide.</span>
       </div>
     </div>
   </footer>
@@ -138,7 +146,7 @@
     </a>
     <a href="/download" class="dock-cta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>APK</span>
+      <span>Get App</span>
     </a>
   </nav>
 </body>

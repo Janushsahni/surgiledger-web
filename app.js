@@ -4,34 +4,6 @@
     import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js').catch(() => {});
   }
 
-  // Theme toggle (persists cleanly in localStorage)
-  const root = document.documentElement;
-  const savedTheme = localStorage.getItem('sl-theme');
-  if (savedTheme === 'light' || savedTheme === 'dark') {
-    root.setAttribute('data-theme', savedTheme);
-  }
-  const themeBtn = document.getElementById('theme-toggle');
-  const syncThemeLabel = () => {
-    if (!themeBtn) return;
-    const isLight =
-      root.getAttribute('data-theme') === 'light' ||
-      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: light)').matches);
-    themeBtn.textContent = isLight ? '☾' : '☀';
-    themeBtn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
-  };
-  syncThemeLabel();
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const currentLight =
-        root.getAttribute('data-theme') === 'light' ||
-        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: light)').matches);
-      const next = currentLight ? 'dark' : 'light';
-      root.setAttribute('data-theme', next);
-      localStorage.setItem('sl-theme', next);
-      syncThemeLabel();
-    });
-  }
-
   // Adaptive floating glass navbar (ResizeObserver measurement -> is-wide toggle)
   const header = document.querySelector('.site-header');
   const inner = header?.querySelector('.header-inner');
@@ -61,19 +33,7 @@
     measure();
   }
 
-  // Pause / Play ambient 3D motion (WCAG 2.2.2)
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const motionBtn = document.getElementById('motion-toggle');
-  if (motionBtn) {
-    if (reducedMotion.matches) {
-      document.body.classList.add('motion-paused');
-      motionBtn.textContent = 'Play 3D motion';
-    }
-    motionBtn.addEventListener('click', () => {
-      const paused = document.body.classList.toggle('motion-paused');
-      motionBtn.textContent = paused ? 'Play 3D motion' : 'Pause 3D motion';
-    });
-  }
 
   // Interactive 3D phone tilt + screenshot switcher
   const rig = document.getElementById('phone-rig');
