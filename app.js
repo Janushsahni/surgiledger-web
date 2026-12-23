@@ -228,15 +228,28 @@
       const issueUrl = `https://github.com/Janushsahni/surgiledger-web/issues/new?title=${encodeURIComponent(`[${topic}] Message from ${name}`)}&body=${encodeURIComponent(`From: ${name} <${email}>\nTopic: ${topic}\n\n${msg}`)}`;
       if (status) {
         status.innerHTML = '';
-        status.append(document.createTextNode('Ready! Open your message directly on GitHub: '));
+        status.append(document.createTextNode('Message ready! '));
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'chip';
+        copyBtn.textContent = 'Copy message';
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(`From: ${name} <${email}>\nTopic: ${topic}\n\n${msg}`);
+            copyBtn.textContent = 'Copied';
+          } catch {
+            copyBtn.textContent = 'Select & copy';
+          }
+        });
         const link = document.createElement('a');
         link.href = issueUrl;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.style.color = 'var(--accent)';
         link.style.fontWeight = '700';
-        link.textContent = 'Submit Support Ticket →';
-        status.append(link);
+        link.style.marginLeft = '0.5rem';
+        link.textContent = 'Send via GitHub →';
+        status.append(copyBtn, link);
       }
     });
   }

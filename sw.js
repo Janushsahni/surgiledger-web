@@ -1,4 +1,4 @@
-const CACHE = 'surgiledger-shell-v1';
+const CACHE = 'surgiledger-shell-v2';
 const CORE = [
   '/',
   '/features',
