@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SurgiLedger" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/assets/icon.png" />
   <title>Terms & Medical Disclaimer — SurgiLedger</title>
   <meta name="description" content="Terms of Use and Medical Disclaimer for SurgiLedger." />
   <meta name="theme-color" content="#090b0e" />
@@ -13,6 +18,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="scroll-bar" aria-hidden="true"></div>
   <div class="aurora" aria-hidden="true"></div>
 
   <header class="site-header">
@@ -32,6 +38,7 @@
           <li><a href="/features">Features</a></li>
           <li><a href="/security">Security</a></li>
           <li><a href="/docs">Docs</a></li>
+          <li><a href="/iphone">iPhone</a></li>
           <li><a href="/download">Download</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
@@ -80,7 +87,9 @@
           <ul>
             <li><a href="/features">Features</a></li>
             <li><a href="/security">Security &amp; Encryption</a></li>
-            <li><a href="/download">Download APK</a></li>
+            <li><a href="/iphone">iPhone</a></li>
+          <li><a href="/download">Download APK</a></li>
+            <li><a href="/iphone">iPhone Guide</a></li>
             <li><a href="/docs">User Guide</a></li>
           </ul>
         </div>
@@ -106,5 +115,24 @@
       </div>
     </div>
   </footer>
+
+  <nav class="mobile-dock" aria-label="Quick navigation">
+    <a href="/">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="/features">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>Features</span>
+    </a>
+    <a href="/iphone">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M10 18h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>iPhone</span>
+    </a>
+    <a href="/download" class="dock-cta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>APK</span>
+    </a>
+  </nav>
 </body>
 </html>

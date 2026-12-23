@@ -90,19 +90,62 @@
     stage.addEventListener('pointerleave', () => { rig.style.transform = ''; });
   }
 
-  document.querySelectorAll('[data-screen]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (!screenImg) return;
-      const src = btn.getAttribute('data-screen');
-      const alt = btn.getAttribute('data-alt') || 'SurgiLedger screen';
-      if (src) {
-        screenImg.setAttribute('src', src);
-        screenImg.setAttribute('alt', alt);
-      }
-      document.querySelectorAll('[data-screen]').forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
+  const chips = Array.from(document.querySelectorAll('[data-screen]'));
+  const selectScreen = (idx) => {
+    const btn = chips[idx];
+    if (!btn || !screenImg) return;
+    const src = btn.getAttribute('data-screen');
+    const alt = btn.getAttribute('data-alt') || 'SurgiLedger screen';
+    if (src) {
+      screenImg.setAttribute('src', src);
+      screenImg.setAttribute('alt', alt);
+    }
+    chips.forEach((b) => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  };
+  chips.forEach((btn, idx) => btn.addEventListener('click', () => selectScreen(idx)));
+
+  // Touch swipe left/right on 3D phone mockup
+  if (stage && chips.length > 1) {
+    let startX = null;
+    stage.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+    stage.addEventListener('pointerup', (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) < 38) return;
+      const current = Math.max(0, chips.findIndex((c) => c.classList.contains('is-active')));
+      const next = dx < 0 ? (current + 1) % chips.length : (current - 1 + chips.length) % chips.length;
+      selectScreen(next);
     });
-  });
+    stage.addEventListener('pointercancel', () => { startX = null; });
+  }
+
+  // Dynamic scroll-reveal cards (compositor-only, respects reduced motion)
+  const revealTargets = document.querySelectorAll('.card, .showcase, .stat-tile, .arch-node, .cta-band, .video-frame');
+  if (revealTargets.length && !reducedMotion.matches && 'IntersectionObserver' in window) {
+    revealTargets.forEach((el) => el.classList.add('reveal'));
+    const revObs = new IntersectionObserver((entries, obs) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-revealed');
+        obs.unobserve(entry.target);
+      }
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    revealTargets.forEach((el) => revObs.observe(el));
+  }
+
+  // Scroll-progress bar fallback for older browsers
+  const bar = document.querySelector('.scroll-bar');
+  if (bar && !CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)')) {
+    const syncBar = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      bar.style.transform = `scaleX(${Math.min(1, window.scrollY / max).toFixed(4)})`;
+    };
+    syncBar();
+    window.addEventListener('scroll', syncBar, { passive: true });
+  }
 
   // Copy SHA-256 checksum buttons
   document.querySelectorAll('[data-copy-target]').forEach((btn) => {

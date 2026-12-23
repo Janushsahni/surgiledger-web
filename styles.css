@@ -847,3 +847,152 @@ footer {
 @media (max-width: 520px) {
   .foot-grid { grid-template-columns: 1fr; }
 }
+
+/* Scroll-reveal dynamic entrances (compositor-only, opt-in) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Scroll-progress hairline bar at very top of viewport */
+.scroll-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 80;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  pointer-events: none;
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  .scroll-bar {
+    animation: grow-bar auto linear both;
+    animation-timeline: scroll(block root);
+  }
+}
+
+@keyframes grow-bar {
+  to { transform: scaleX(1); }
+}
+
+/* Horizontal swipeable chip strip on phones */
+.stage-controls {
+  max-width: 100%;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  scroll-snap-type: x proximity;
+  padding-inline: 0.25rem;
+  scrollbar-width: none;
+}
+.stage-controls::-webkit-scrollbar { display: none; }
+.stage-controls .chip { flex-shrink: 0; scroll-snap-align: center; }
+
+@media (min-width: 560px) {
+  .stage-controls { justify-content: center; flex-wrap: wrap; }
+}
+
+.swipe-hint {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: -0.35rem;
+}
+
+/* Floating thumb-zone Bottom Glass Dock on mobile phones */
+.mobile-dock {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+  .site-header {
+    top: max(8px, env(safe-area-inset-top, 0px));
+    padding-inline: 0.7rem;
+  }
+  .header-inner {
+    min-height: 54px;
+    padding: 0.35rem 0.5rem 0.35rem 0.85rem;
+  }
+  .hero {
+    gap: 1.75rem;
+    padding-block: 0.75rem 2rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 8.6vw, 2.75rem);
+  }
+  .cta-row .btn {
+    flex: 1 1 auto;
+    min-height: 48px;
+  }
+  .phone-shell {
+    width: min(268px, 74vw);
+    border-radius: 38px;
+    padding: 8px;
+    touch-action: pan-y;
+  }
+  .phone-shell img { border-radius: 30px; }
+  .mobile-dock {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    z-index: 70;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 6px;
+    border-radius: 999px;
+    background: var(--glass);
+    backdrop-filter: blur(22px) saturate(1.5);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    border: 1px solid var(--line);
+    border-top-color: var(--rim);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+  }
+  .mobile-dock a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 48px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 600;
+    transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .mobile-dock a:active { transform: scale(0.93); }
+  .mobile-dock a[aria-current="page"] {
+    color: var(--fg);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+  .mobile-dock a.dock-cta {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.step-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.step-card .badge-num { margin-bottom: 0; }
+

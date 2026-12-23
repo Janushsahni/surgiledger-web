@@ -1,0 +1,17 @@
+{
+  "name": "SurgiLedger",
+  "short_name": "SurgiLedger",
+  "description": "Offline SQLCipher-encrypted orthopaedic surgical case logbook.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b0e",
+  "theme_color": "#090b0e",
+  "icons": [
+    {
+      "src": "/assets/icon.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
