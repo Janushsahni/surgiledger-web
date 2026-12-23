@@ -3,115 +3,129 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Documentation — SurgiLedger</title>
-  <meta name="description" content="Complete user guide, Android installation steps, SHA-256 verification, SQLCipher encrypted backups, and FAQ for SurgiLedger." />
-  <link rel="icon" href="assets/icon.png" type="image/png" />
-  <link rel="stylesheet" href="styles.css" />
-  <script src="app.js" defer></script>
+  <title>Documentation & Video Guide — SurgiLedger</title>
+  <meta name="description" content="User guide, walkthrough video, backup workflow, and FAQ for SurgiLedger." />
+  <meta name="theme-color" content="#090b0e" />
+  
+  <link rel="icon" href="/assets/icon.png" type="image/png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/app.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="aurora" aria-hidden="true"></div>
+
   <header class="site-header">
-    <nav class="nav-row" aria-label="Primary">
+    <div class="header-inner">
       <a class="brand" href="/">
-        <img src="assets/icon.png" width="32" height="32" alt="SurgiLedger icon" />
+        <img src="/assets/icon.png" width="30" height="30" alt="SurgiLedger icon" />
         <span>Surgi<span class="brand-accent">Ledger</span></span>
       </a>
-      <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a class="btn btn-primary btn-sm" href="https://github.com/Janushsahni/surgiledger-web/releases/download/v1.3.2/SurgiLedger-v1.3.2.apk">Download APK</a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/">Home</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/security">Security</a></li>
+          <li><a href="/docs" aria-current="page">Docs</a></li>
+          <li><a href="/download">Download</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme">☀</button>
+        <a class="btn btn-primary btn-sm" href="/download">Get APK</a>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <main>
+  <main id="main">
     <div class="container">
       <article class="prose-card">
-        <span class="pill-kicker">Documentation • v1.3.2</span>
-        <h1>SurgiLedger User Guide</h1>
-        <p>Everything you need to install, secure, back up, and use SurgiLedger in daily OPD and OT practice.</p>
+        <span class="pill-kicker pill-emerald">Documentation • v1.3.2</span>
+        <h1>User Guide &amp; Walkthrough</h1>
+        <p>Install, secure, back up, and get the most out of SurgiLedger in daily OPD and OT practice.</p>
 
-        <h2>1. Verify Your Download (Optional)</h2>
-        <p>Confirm the APK has not been modified after downloading:</p>
-        <pre class="cmd">sha256sum SurgiLedger-v1.3.2.apk
-# Expected:
-f7665f09234266fa2172ced2e37bba8f3924ab5a68bcd9e9de59a8b15cecc384</pre>
+        <h2>Watch the 25-Second Walkthrough</h2>
+        <div class="video-frame" style="margin:0.8rem 0 1.4rem">
+          <video controls loading="lazy" width="1280" height="720" poster="/media/poster.jpg" preload="metadata">
+            <source src="/media/walkthrough.mp4" type="video/mp4" />
+            <track src="/media/walkthrough.vtt" kind="captions" srclang="en" label="English" default />
+          </video>
+        </div>
 
-        <h2>2. Feature Guides &amp; FAQ</h2>
+        <h2>Guides &amp; FAQ</h2>
         <div class="doc-list">
           <details class="doc-item" open>
             <summary>Installing the Android APK</summary>
             <ol>
-              <li>Download <code>SurgiLedger-v1.3.2.apk</code> from the <a href="https://github.com/Janushsahni/surgiledger-web/releases" style="color:var(--accent)">Releases page</a>.</li>
-              <li>Tap the file in your browser or Files app.</li>
-              <li>If prompted, enable <em>Install unknown apps</em> for your browser, then tap <strong>Install</strong>.</li>
-              <li>Android 7.0 (API 24) or newer is supported (ARM64 and x86_64).</li>
+              <li>Download <code>SurgiLedger-v1.3.2.apk</code> from the <a href="/download" style="color:var(--accent)">Download page</a>.</li>
+              <li>Open the file and allow <em>Install unknown apps</em> for your browser once.</li>
+              <li>Tap <strong>Install</strong> and launch — works offline immediately.</li>
             </ol>
           </details>
-
           <details class="doc-item">
-            <summary>Security, SQLCipher &amp; Encrypted .slvault Backups</summary>
-            <ul>
-              <li>Your local database is encrypted with <strong>SQLCipher</strong> using a randomly generated 256-bit key stored in the hardware-backed Android Keystore.</li>
-              <li>Android cloud Auto Backup is disabled (<code>allowBackup=false</code>) so unencrypted copies never leave your phone.</li>
-              <li>Because the key stays only on your phone, losing or resetting your phone permanently locks the database unless you export a backup.</li>
-              <li>Go to <strong>Settings → Save / Restore Backup</strong>, choose a strong passphrase (8+ chars), and export an AES-256-GCM <code>.slvault</code> file to your private drive or laptop.</li>
-            </ul>
+            <summary>Encrypted .slvault Backups &amp; Restore</summary>
+            <p>Go to <strong>Settings → Save / Restore Backup</strong>, enter a passphrase (8+ characters), and export an AES-256-GCM <code>.slvault</code> file. Store it safely off-device — if you reset or lose your phone, the SQLCipher key cannot be recovered.</p>
           </details>
-
           <details class="doc-item">
             <summary>Follow-Up Reminders, Call, WhatsApp &amp; SMS</summary>
-            <ul>
-              <li>Reminders automatically track Day-14 suture removal and 6-week X-ray reviews (customizable in Settings).</li>
-              <li>Lock-screen notifications stay privacy-safe and omit patient names and diagnoses.</li>
-              <li>Tapping <strong>WhatsApp</strong> or <strong>SMS</strong> opens your phone's messaging app with a polite reminder message that omits diagnoses and procedure names.</li>
-            </ul>
+            <p>Customize suture (default 14 days) and X-ray review (default 42 days) intervals in Settings. Messages generated for WhatsApp/SMS never include diagnoses or procedure names.</p>
           </details>
-
           <details class="doc-item">
             <summary>X-Ray Annotation, Angle Caliper &amp; Compare</summary>
-            <ul>
-              <li>Attach Pre-op, Intra-op, Post-op, and Follow-up imaging inside each procedure's Gallery.</li>
-              <li>Use Pen, Arrow, Circle, or the <strong>3-point Angle Caliper</strong> directly on X-rays.</li>
-              <li>Open <strong>Compare</strong> for side-by-side pinch/pan/double-tap zoom in portrait or landscape.</li>
-            </ul>
+            <p>Inside any procedure Gallery, tap an image to annotate with Pen, Arrow, Circle, or the 3-point Angle Caliper. Use Compare for side-by-side pinch/pan/double-tap zoom in portrait or landscape.</p>
           </details>
-
           <details class="doc-item">
-            <summary>Excel, Research CSV &amp; PDF Letterhead</summary>
-            <ul>
-              <li>Configure your name, qualifications, registration number, and department under <strong>Settings → Doctor Profile &amp; Print Header</strong>.</li>
-              <li>Export de-identified PDFs, Excel catalogues (<code>.xlsx</code>), audit reports, and de-identified research CSVs anytime offline.</li>
-            </ul>
-          </details>
-
-          <details class="doc-item">
-            <summary>What about iPhone (.ipa)?</summary>
-            <p>Apple requires macOS + a $99/year Apple Developer Program account to sign and distribute iOS apps via TestFlight or the App Store. SurgiLedger's React Native/Expo codebase already passes iOS Hermes exports and includes ready <code>eas.json</code> profiles whenever an iOS release is funded.</p>
+            <summary>Optional AI Document OCR (BYO Key)</summary>
+            <p>Disabled by default. Enter your own OpenAI, Anthropic, or Gemini API key in Settings (stored in SecureStore) to scan patient IDs or discharge cards directly from your phone.</p>
           </details>
         </div>
-
-        <h2>3. Known Limitations &amp; Honest Notes</h2>
-        <ul>
-          <li>This APK is currently <strong>debug/sideload-signed</strong> until the maintainer enrolls an upload keystore for Google Play Store distribution.</li>
-          <li>Optional BYO-key AI document OCR is disabled unless you supply your own API key in Settings.</li>
-          <li>All clinical tools (AO/OTA, radiographic angles, VAS, Harris Hip subset) are reference aids only — verify independently before clinical decisions.</li>
-        </ul>
-
-        <p style="margin-top:1.5rem"><a class="btn btn-secondary" href="/">← Back to Launch Page</a></p>
       </article>
     </div>
   </main>
 
   <footer>
-    <div class="container foot-row">
-      <span>© 2026 SurgiLedger</span>
-      <nav class="foot-links" aria-label="Legal">
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/terms">Terms &amp; Medical Disclaimer</a>
-      </nav>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt="" /><span>Surgi<span class="brand-accent">Ledger</span></span></a>
+          <p style="margin:0.75rem 0 0;max-width:34ch">Private, SQLCipher-encrypted offline orthopaedic case logbook. Zero cloud lock-in, zero ads, zero subscriptions.</p>
+        </div>
+        <div>
+          <h3>Product</h3>
+          <ul>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/security">Security &amp; Encryption</a></li>
+            <li><a href="/download">Download APK</a></li>
+            <li><a href="/docs">User Guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <ul>
+            <li><a href="/contact">Contact Me</a></li>
+            <li><a href="https://github.com/Janushsahni/surgiledger-web/releases">GitHub Releases</a></li>
+            <li><a href="https://github.com/Janushsahni/surgiledger-web/issues">Report an Issue</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms &amp; Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 SurgiLedger · Built for clinicians.</span>
+        <span>v1.3.2 · <code>app.vercel.janushsahni.surgiledger</code></span>
+      </div>
     </div>
   </footer>
 </body>

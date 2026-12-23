@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Features — SurgiLedger</title>
+  <meta name="description" content="Explore every SurgiLedger module: themes, grouped menu, Call/WhatsApp/SMS, reminders, AO/OTA toolkit, and audit dashboards." />
+  <meta name="theme-color" content="#090b0e" />
+  
+  <link rel="icon" href="/assets/icon.png" type="image/png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon.png" width="30" height="30" alt="SurgiLedger icon" />
+        <span>Surgi<span class="brand-accent">Ledger</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/">Home</a></li>
+          <li><a href="/features" aria-current="page">Features</a></li>
+          <li><a href="/security">Security</a></li>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="/download">Download</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme">☀</button>
+        <a class="btn btn-primary btn-sm" href="/download">Get APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section class="page-hero">
+        <span class="pill-kicker pill-emerald">Features Tour</span>
+        <h1>Every module, designed for <span class="brand-accent">busy surgeons.</span></h1>
+        <p class="lead">Built around real hospital workflows with zero subscription gates, instant local search, and crisp Liquid Glass ergonomics.</p>
+      </section>
+
+      <div class="showcase">
+        <div>
+          <span class="pill-kicker">Home &amp; Themes</span>
+          <h2>Instant Snapshot &amp; 7 Curated Themes</h2>
+          <p style="color:var(--muted)">KPI tiles surface patients, cases, due follow-ups, and complication rate immediately on launch — plus one-tap Quick Tools and instant switching between dark and light themes.</p>
+          <ul class="check-list">
+            <li>Monogram avatar cards for fast OPD scanning</li>
+            <li>Live search by name, UHID, diagnosis, or implant</li>
+            <li>7 presets + custom accent/background + 6 bundled fonts</li>
+          </ul>
+        </div>
+        <div class="showcase-media"><img src="/assets/home-light.webp" width="540" height="1200" alt="SurgiLedger light mode home screen" loading="lazy" /></div>
+      </div>
+
+      <div class="showcase reverse">
+        <div>
+          <span class="pill-kicker pill-emerald">Navigation</span>
+          <h2>Grouped Clinical Menu</h2>
+          <p style="color:var(--muted)">Clean inset sections separate Clinical workflows, Ortho Tools, and Data &amp; App settings so non-technical doctors never hunt for an option.</p>
+          <ul class="check-list">
+            <li>12 core modules grouped logically with clear icons</li>
+            <li>Live reminder count badge inside the menu</li>
+            <li>100% unlocked — zero upsell banners</li>
+          </ul>
+        </div>
+        <div class="showcase-media"><img src="/assets/menu.webp" width="540" height="1200" alt="SurgiLedger grouped navigation menu" loading="lazy" /></div>
+      </div>
+
+      <div class="showcase">
+        <div>
+          <span class="pill-kicker">Patient Communication</span>
+          <h2>One-Tap Call, WhatsApp &amp; SMS</h2>
+          <p style="color:var(--muted)">Open a patient card to view UHID, comorbidities, procedures, suture status, and reach the patient instantly without switching apps.</p>
+          <ul class="check-list">
+            <li>Privacy-safe reminder text omits diagnoses</li>
+            <li>Suture status cycles In / Out / N/A / LTFU in one tap</li>
+            <li>Copy/paste procedure templates save OT entry time</li>
+          </ul>
+        </div>
+        <div class="showcase-media"><img src="/assets/patient.webp" width="540" height="1200" alt="Patient detail card with Call WhatsApp and SMS buttons" loading="lazy" /></div>
+      </div>
+
+      <div class="showcase reverse">
+        <div>
+          <span class="pill-kicker pill-emerald">Reminders</span>
+          <h2>Automated 14-Day &amp; 6-Week Follow-Ups</h2>
+          <p style="color:var(--muted)">Every surgery automatically schedules customizable suture removal and X-ray review alerts at 9:00 AM with privacy-safe lock-screen text.</p>
+          <ul class="check-list">
+            <li>Grouped into Overdue, Due Today, and Upcoming</li>
+            <li>One-tap checkmark marks sutures removed</li>
+            <li>Works completely offline with local notifications</li>
+          </ul>
+        </div>
+        <div class="showcase-media"><img src="/assets/reminders.webp" width="540" height="1200" alt="Smart suture and X-ray reminders" loading="lazy" /></div>
+      </div>
+
+      <div class="showcase">
+        <div>
+          <span class="pill-kicker">Ortho Toolkit</span>
+          <h2>AO/OTA Classifier &amp; Reference Angles</h2>
+          <p style="color:var(--muted)">Generate AO/OTA fracture codes bedside, double-check normal radiographic angles, and review weight-bearing protocols offline.</p>
+          <ul class="check-list">
+            <li>Paired with Gallery 3-point X-ray angle caliper</li>
+            <li>VAS 0–10 &amp; Harris Hip core domain outcome scores</li>
+            <li>Pinch/pan/double-tap side-by-side compare view</li>
+          </ul>
+        </div>
+        <div class="showcase-media"><img src="/assets/tools.webp" width="540" height="1200" alt="AO/OTA fracture classifier and normal angles" loading="lazy" /></div>
+      </div>
+
+      <div class="showcase reverse">
+        <div>
+          <span class="pill-kicker pill-emerald">Audit &amp; Research</span>
+          <h2>Practice Dashboard &amp; Clean Exports</h2>
+          <p style="color:var(--muted)">Inspect case volumes and complication percentages by subspeciality, body part, anaesthesia type, and month — ready for departmental audits.</p>
+          <ul class="check-list">
+            <li>Export Audit Report (.xlsx) and Catalogue (.xlsx)</li>
+            <li>De-identified research CSV strips personal identifiers</li>
+            <li>Branded PDF surgical summaries with your letterhead</li>
+          </ul>
+        </div>
+        <div class="showcase-media"><img src="/assets/dashboard.webp" width="540" height="1200" alt="Audit dashboard with KPIs and breakdowns" loading="lazy" /></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt="" /><span>Surgi<span class="brand-accent">Ledger</span></span></a>
+          <p style="margin:0.75rem 0 0;max-width:34ch">Private, SQLCipher-encrypted offline orthopaedic case logbook. Zero cloud lock-in, zero ads, zero subscriptions.</p>
+        </div>
+        <div>
+          <h3>Product</h3>
+          <ul>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/security">Security &amp; Encryption</a></li>
+            <li><a href="/download">Download APK</a></li>
+            <li><a href="/docs">User Guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <ul>
+            <li><a href="/contact">Contact Me</a></li>
+            <li><a href="https://github.com/Janushsahni/surgiledger-web/releases">GitHub Releases</a></li>
+            <li><a href="https://github.com/Janushsahni/surgiledger-web/issues">Report an Issue</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms &amp; Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 SurgiLedger · Built for clinicians.</span>
+        <span>v1.3.2 · <code>app.vercel.janushsahni.surgiledger</code></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

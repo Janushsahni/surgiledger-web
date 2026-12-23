@@ -1,7 +1,68 @@
 (() => {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Feature-detect native popover API; conditionally load polyfill only if missing
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js').catch(() => {});
+  }
+
+  // Theme toggle (persists cleanly in localStorage)
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('sl-theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    root.setAttribute('data-theme', savedTheme);
+  }
+  const themeBtn = document.getElementById('theme-toggle');
+  const syncThemeLabel = () => {
+    if (!themeBtn) return;
+    const isLight =
+      root.getAttribute('data-theme') === 'light' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: light)').matches);
+    themeBtn.textContent = isLight ? '☾' : '☀';
+    themeBtn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+  };
+  syncThemeLabel();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const currentLight =
+        root.getAttribute('data-theme') === 'light' ||
+        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: light)').matches);
+      const next = currentLight ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('sl-theme', next);
+      syncThemeLabel();
+    });
+  }
+
+  // Adaptive floating glass navbar (ResizeObserver measurement -> is-wide toggle)
+  const header = document.querySelector('.site-header');
+  const inner = header?.querySelector('.header-inner');
+  const menu = document.getElementById('site-menu');
+  if (header && inner && menu) {
+    let lastWidth = 0;
+    const measure = () => {
+      const wasOpen = menu.matches(':popover-open');
+      header.classList.add('is-measuring', 'is-wide');
+      menu.removeAttribute('popover');
+      const wide = inner.scrollWidth <= inner.clientWidth + 1;
+      header.classList.toggle('is-wide', wide);
+      if (!wide) {
+        menu.setAttribute('popover', 'auto');
+        if (wasOpen && menu.showPopover) {
+          try { menu.showPopover(); } catch {}
+        }
+      }
+      requestAnimationFrame(() => header.classList.remove('is-measuring'));
+    };
+    const ro = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect?.width ?? 0;
+      if (header.classList.contains('is-wide') || w > lastWidth) measure();
+      lastWidth = w;
+    });
+    ro.observe(inner);
+    measure();
+  }
 
   // Pause / Play ambient 3D motion (WCAG 2.2.2)
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const motionBtn = document.getElementById('motion-toggle');
   if (motionBtn) {
     if (reducedMotion.matches) {
@@ -26,9 +87,7 @@
       const y = ((e.clientY - r.top) / r.height - 0.5) * 2;
       rig.style.transform = `rotateY(${(x * 14).toFixed(1)}deg) rotateX(${(-y * 10).toFixed(1)}deg)`;
     });
-    stage.addEventListener('pointerleave', () => {
-      rig.style.transform = '';
-    });
+    stage.addEventListener('pointerleave', () => { rig.style.transform = ''; });
   }
 
   document.querySelectorAll('[data-screen]').forEach((btn) => {
@@ -45,28 +104,21 @@
     });
   });
 
-  // Copy SHA-256 checksum
-  const copyBtn = document.getElementById('copy-sha');
-  const shaEl = document.getElementById('apk-sha');
-  if (copyBtn && shaEl) {
-    copyBtn.addEventListener('click', async () => {
+  // Copy SHA-256 checksum buttons
+  document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const target = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!target) return;
+      const prev = btn.textContent;
       try {
-        await navigator.clipboard.writeText(shaEl.textContent.trim());
-        copyBtn.textContent = 'Copied';
-        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1800);
+        await navigator.clipboard.writeText(target.textContent.trim());
+        btn.textContent = 'Copied';
       } catch {
-        copyBtn.textContent = 'Select & copy';
+        btn.textContent = 'Select text';
       }
+      setTimeout(() => { btn.textContent = prev; }, 1800);
     });
-  }
-
-  // Fallback for shrinking sticky header where scroll-driven animations aren't supported
-  const header = document.querySelector('.site-header');
-  if (header && !CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)')) {
-    const syncHeader = () => header.classList.toggle('is-compact', window.scrollY > 40);
-    syncHeader();
-    window.addEventListener('scroll', syncHeader, { passive: true });
-  }
+  });
 
   // Lazy-load video fallback for Firefox / Safari
   if (!Object.hasOwn(HTMLMediaElement.prototype, 'loading')) {
@@ -152,7 +204,7 @@
 
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (contactForm.company && contactForm.company.value.trim() !== '') return; // honeypot
+      if (contactForm.company && contactForm.company.value.trim() !== '') return;
       if (!contactForm.checkValidity()) {
         const first = contactForm.querySelector(':invalid');
         if (first) first.focus();
@@ -166,15 +218,15 @@
       const issueUrl = `https://github.com/Janushsahni/surgiledger-web/issues/new?title=${encodeURIComponent(`[${topic}] Message from ${name}`)}&body=${encodeURIComponent(`From: ${name} <${email}>\nTopic: ${topic}\n\n${msg}`)}`;
       if (status) {
         status.innerHTML = '';
-        const txt = document.createTextNode('Ready to send! Choose your preferred channel: ');
+        status.append(document.createTextNode('Ready! Open your message directly on GitHub: '));
         const link = document.createElement('a');
         link.href = issueUrl;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.style.color = 'var(--accent)';
         link.style.fontWeight = '700';
-        link.textContent = 'Open Support Ticket on GitHub →';
-        status.append(txt, link);
+        link.textContent = 'Submit Support Ticket →';
+        status.append(link);
       }
     });
   }

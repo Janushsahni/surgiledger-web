@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Download APK v1.3.2 — SurgiLedger</title>
+  <meta name="description" content="Download SurgiLedger v1.3.2 for Android with SHA-256 checksum verification and changelog." />
+  <meta name="theme-color" content="#090b0e" />
+  
+  <link rel="icon" href="/assets/icon.png" type="image/png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon.png" width="30" height="30" alt="SurgiLedger icon" />
+        <span>Surgi<span class="brand-accent">Ledger</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/">Home</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/security">Security</a></li>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="/download" aria-current="page">Download</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme">☀</button>
+        <a class="btn btn-primary btn-sm" href="/download">Get APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section class="page-hero">
+        <span class="pill-kicker pill-emerald">Releases &amp; Downloads</span>
+        <h1>Download <span class="gold-accent">SurgiLedger</span> for Android.</h1>
+        <p class="lead">100% unlocked standalone release APK. No login, no ads, no subscriptions.</p>
+      </section>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill-kicker">Latest Release • Recommended</span>
+          <h2 style="margin:0.8rem 0 0.3rem">SurgiLedger v1.3.2</h2>
+          <p>Android 7.0+ (API 24–36) · ARM64 &amp; x86_64 · 39 MB · R8 minified</p>
+          <div style="margin:1.2rem 0" class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/Janushsahni/surgiledger-web/releases/download/v1.3.2/SurgiLedger-v1.3.2.apk">Download APK (39 MB)</a>
+            <a class="btn btn-secondary" href="https://github.com/Janushsahni/surgiledger-web/releases/tag/v1.3.2">Release Notes</a>
+          </div>
+          <div class="sha-box">
+            <span>SHA-256:</span>
+            <code id="dl-sha">f7665f09234266fa2172ced2e37bba8f3924ab5a68bcd9e9de59a8b15cecc384</code>
+            <button type="button" class="chip" data-copy-target="dl-sha">Copy</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Verify File Integrity</h3>
+          <p style="margin-bottom:0.8rem">Run on Linux, macOS, or Windows PowerShell after downloading:</p>
+          <pre class="cmd">sha256sum SurgiLedger-v1.3.2.apk
+# Match:
+f7665f09234266fa2172ced2e37bba8f3924ab5a68bcd9e9de59a8b15cecc384</pre>
+          <h3 style="margin-top:1.1rem">iPhone (.ipa) Status</h3>
+          <p>iOS App Store distribution requires a $99/yr Apple Developer account and macOS/EAS signing. The codebase already passes iOS Hermes exports with ready <code>eas.json</code> profiles.</p>
+        </div>
+      </div>
+
+      <section>
+        <div class="card">
+          <h2>Version History</h2>
+          <div class="table-wrap">
+            <table class="spec">
+              <thead><tr><th>Version</th><th>Highlights</th></tr></thead>
+              <tbody>
+                <tr><td><strong>v1.3.2</strong></td><td>Tightened Call / WhatsApp / SMS button fit on 720px phones with large system font scale.</td></tr>
+                <tr><td><strong>v1.3.1</strong></td><td>Verified on physical Samsung Galaxy M05 (ARM64, Android 15); fixed 3-button nav-bar bleed &amp; compact menu fit.</td></tr>
+                <tr><td><strong>v1.3.0</strong></td><td>Grouped iOS inset menu, Quick Clinic Actions bar, monogram avatars, one-tap Call/WhatsApp/SMS.</td></tr>
+                <tr><td><strong>v1.2.0</strong></td><td>Apple Liquid Glass 3D two-layer styling, WhatsApp/SMS reminders, plain-language Settings copy.</td></tr>
+                <tr><td><strong>v1.1.0</strong></td><td>R8 shrink (87 MB → 39 MB), SQLCipher verified on disk, edge-to-edge modal fixes.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt="" /><span>Surgi<span class="brand-accent">Ledger</span></span></a>
+          <p style="margin:0.75rem 0 0;max-width:34ch">Private, SQLCipher-encrypted offline orthopaedic case logbook. Zero cloud lock-in, zero ads, zero subscriptions.</p>
+        </div>
+        <div>
+          <h3>Product</h3>
+          <ul>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/security">Security &amp; Encryption</a></li>
+            <li><a href="/download">Download APK</a></li>
+            <li><a href="/docs">User Guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <ul>
+            <li><a href="/contact">Contact Me</a></li>
+            <li><a href="https://github.com/Janushsahni/surgiledger-web/releases">GitHub Releases</a></li>
+            <li><a href="https://github.com/Janushsahni/surgiledger-web/issues">Report an Issue</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms &amp; Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 SurgiLedger · Built for clinicians.</span>
+        <span>v1.3.2 · <code>app.vercel.janushsahni.surgiledger</code></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

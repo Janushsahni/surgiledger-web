@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Security & Encryption — SurgiLedger</title>
+  <meta name="description" content="SQLCipher 256-bit database encryption, hardware keystore, AES-256-GCM .slvault backups, and permission audit." />
+  <meta name="theme-color" content="#090b0e" />
+  
+  <link rel="icon" href="/assets/icon.png" type="image/png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/icon.png" width="30" height="30" alt="SurgiLedger icon" />
+        <span>Surgi<span class="brand-accent">Ledger</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/">Home</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/security" aria-current="page">Security</a></li>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="/download">Download</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme">☀</button>
+        <a class="btn btn-primary btn-sm" href="/download">Get APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section class="page-hero">
+        <span class="pill-kicker">Security Architecture</span>
+        <h1>Encrypted by default. <span class="brand-accent">No servers to breach.</span></h1>
+        <p class="lead">SurgiLedger keeps clinical records locked inside hardware-protected storage on the clinician's own device.</p>
+      </section>
+
+      <div class="arch-flow">
+        <div class="arch-node">
+          <div class="badge-num">1</div>
+          <h3>Hardware Keystore</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin:0">A random 256-bit key is generated once and stored inside Android Keystore / iOS Keychain via <code>expo-secure-store</code>.</p>
+        </div>
+        <div class="arch-node">
+          <div class="badge-num">2</div>
+          <h3>SQLCipher Database</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin:0">All patients, procedures, notes, and audit logs are encrypted at rest with <code>useSQLCipher: true</code> and WAL mode.</p>
+        </div>
+        <div class="arch-node">
+          <div class="badge-num">3</div>
+          <h3>.slvault Archive</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin:0">Exports use <code>AES-256-GCM</code> with <code>PBKDF2-SHA256</code> (100,000 iterations) locked by a passphrase only you know.</p>
+        </div>
+      </div>
+
+      <section>
+        <div class="card">
+          <h2>Android Permissions &amp; Why They Exist</h2>
+          <div class="table-wrap">
+            <table class="spec">
+              <thead><tr><th>Permission</th><th>Purpose</th><th>Network / Cloud?</th></tr></thead>
+              <tbody>
+                <tr><td><strong>CAMERA</strong></td><td>Capture clinical photos and X-rays directly into a case</td><td>No — saved locally</td></tr>
+                <tr><td><strong>RECORD_AUDIO</strong></td><td>Optional audio while recording clinical videos</td><td>No — saved locally</td></tr>
+                <tr><td><strong>USE_BIOMETRIC</strong></td><td>Optional fingerprint/face lock on app reopen</td><td>No — OS prompt only</td></tr>
+                <tr><td><strong>POST_NOTIFICATIONS</strong></td><td>Local 9 AM reminders (omits patient names/diagnoses)</td><td>No — scheduled locally</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="grid-2">
+          <div class="card">
+            <h3>What Is Protected</h3>
+            <ul class="check-list">
+              <li>Encrypted DB bytes (verified non-plaintext on disk)</li>
+              <li><code>android:allowBackup="false"</code> blocks cloud copies</li>
+              <li>Tamper-evident AES-256-GCM authentication tag</li>
+              <li>Non-PHI local activity audit log</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>What You Must Manage</h3>
+            <ul class="check-list">
+              <li>Keep a strong phone passcode &amp; enable biometric lock</li>
+              <li>Export <code>.slvault</code> backups regularly (keys never leave device)</li>
+              <li>Protect exported PDF / Excel / CSV files you share</li>
+              <li>Ensure local patient consent under DPDP / HIPAA / GDPR</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="/"><img src="/assets/icon.png" width="28" height="28" alt="" /><span>Surgi<span class="brand-accent">Ledger</span></span></a>
+          <p style="margin:0.75rem 0 0;max-width:34ch">Private, SQLCipher-encrypted offline orthopaedic case logbook. Zero cloud lock-in, zero ads, zero subscriptions.</p>
+        </div>
+        <div>
+          <h3>Product</h3>
+          <ul>
+            <li><a href="/features">Features</a></li>
+            <li><a href="/security">Security &amp; Encryption</a></li>
+            <li><a href="/download">Download APK</a></li>
+            <li><a href="/docs">User Guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <ul>
+            <li><a href="/contact">Contact Me</a></li>
+            <li><a href="https://github.com/Janushsahni/surgiledger-web/releases">GitHub Releases</a></li>
+            <li><a href="https://github.com/Janushsahni/surgiledger-web/issues">Report an Issue</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms &amp; Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 SurgiLedger · Built for clinicians.</span>
+        <span>v1.3.2 · <code>app.vercel.janushsahni.surgiledger</code></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
